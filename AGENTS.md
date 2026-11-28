@@ -33,3 +33,4 @@ use the editor.
 - Translations live in src/lib/i18n.tsx (en/or/hi dictionaries + context); every visible string uses t() so all three languages stay complete.
 - Catalog data is static in src/lib/data.ts with per-language name/story fields; cart state is client-side in src/lib/cart.tsx (demo scope, no backend yet).
 - Odisha heritage design tokens (temple red, turmeric, ivory, ink) and the `patta-border` utility live in src/styles.css.
+- Home banner is an auto-advancing slider (src/components/HeroSlider.tsx) fed by heroSlides in src/lib/data.ts; it has a pause button and stays still for reduced-motion visitors.

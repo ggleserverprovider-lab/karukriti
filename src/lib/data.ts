@@ -52,3 +52,13 @@ export const artisanById = (id: string) => artisans.find((a) => a.id === id);
 export const formatINR = (n: number) => "₹" + n.toLocaleString("en-IN");
 /** Artisans keep 90% of every sale. */
 export const artisanEarnings = (price: number, qty: number) => Math.round(price * qty * 0.9);
+
+export type Slide = { id: string; tag: L; title: L; sub: L; image: string; to: "/shop" | "/sell" | "/artisans" };
+export const heroSlides: Slide[] = [
+  { id: "new-patta", image: pattachitra, to: "/shop", tag: s("New arrival", "ନୂଆ ଆଗମନ", "नया आगमन"), title: s("Jagannath Trinity Pattachitra", "ଜଗନ୍ନାଥ ତ୍ରିମୂର୍ତ୍ତି ପଟ୍ଟଚିତ୍ର", "जगन्नाथ त्रिमूर्ति पट्टचित्र"), sub: s("Fresh from Raghurajpur — painted with natural colours over 21 days.", "ରଘୁରାଜପୁରରୁ ନୂଆ — ୨୧ ଦିନ ଧରି ପ୍ରାକୃତିକ ରଙ୍ଗରେ ଆଙ୍କା।", "रघुराजपुर से नया — 21 दिनों में प्राकृतिक रंगों से बना।") },
+  { id: "new-filigree", image: filigree, to: "/shop", tag: s("New arrival", "ନୂଆ ଆଗମନ", "नया आगमन"), title: s("Cuttack Silver Filigree", "କଟକି ରୂପା ତାରକସି", "कटकी चाँदी तारकशी"), sub: s("Peacock jewellery sets twisted from hair-thin silver wire.", "କେଶ ପରି ପତଳା ରୂପା ତାରରେ ମୟୂର ଅଳଙ୍କାର।", "बाल जैसे पतले चाँदी के तार से मोर गहने।") },
+  { id: "upcoming-rath", image: pipili, to: "/shop", tag: s("Coming soon", "ଶୀଘ୍ର ଆସୁଛି", "जल्द आ रहा है"), title: s("Rath Yatra Collection", "ରଥଯାତ୍ରା ସଂଗ୍ରହ", "रथयात्रा संग्रह"), sub: s("Pipili canopies and festival décor, launching before the chariot festival.", "ରଥଯାତ୍ରା ପୂର୍ବରୁ ପିପିଲି ଚାନ୍ଦୁଆ ଓ ପର୍ବ ସଜ୍ଜା।", "रथयात्रा से पहले पिपिली चँदोवे और उत्सव सजावट।") },
+  { id: "upcoming-saree", image: sambalpuri, to: "/shop", tag: s("Coming soon", "ଶୀଘ୍ର ଆସୁଛି", "जल्द आ रहा है"), title: s("Bridal Sambalpuri Silks", "ବିବାହ ସମ୍ବଲପୁରୀ ପାଟ", "दुल्हन संबलपुरी रेशम"), sub: s("A limited wedding-season line from the weavers of Barpali.", "ବରପାଲି ବୁଣାକାରଙ୍କ ସୀମିତ ବିବାହ ସଂଗ୍ରହ।", "बरपाली के बुनकरों की सीमित शादी संग्रह।") },
+  { id: "innov-story", image: stone, to: "/artisans", tag: s("Innovation", "ନବସୃଜନ", "नवाचार"), title: s("Scan the craft story", "କଳାର କାହାଣୀ ସ୍କାନ କରନ୍ତୁ", "शिल्प की कहानी स्कैन करें"), sub: s("Every piece ships with a QR code that plays the artisan's own video in their language.", "ପ୍ରତି ଦ୍ରବ୍ୟରେ QR କୋଡ, କାରିଗରଙ୍କ ନିଜ ଭାଷାରେ ଭିଡିଓ।", "हर उत्पाद पर QR कोड, कारीगर का अपनी भाषा में वीडियो।") },
+  { id: "innov-voice", image: dhokra, to: "/sell", tag: s("Innovation", "ନବସୃଜନ", "नवाचार"), title: s("List products by voice", "କଥା କହି ଦ୍ରବ୍ୟ ରଖନ୍ତୁ", "बोलकर उत्पाद डालें"), sub: s("Artisans describe their work in Odia; Karukriti writes the listing in three languages.", "କାରିଗର ଓଡ଼ିଆରେ କୁହନ୍ତି; କାରୁକୃତି ତିନି ଭାଷାରେ ଲେଖେ।", "कारीगर ओड़िया में बोलें; करुकृति तीन भाषाओं में लिखता है।") },
+];

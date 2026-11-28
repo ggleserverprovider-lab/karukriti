@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Store, BookOpen, Languages, IndianRupee } from "lucide-react";
-import hero from "@/assets/hero-konark.jpg";
+import { HeroSlider } from "@/components/HeroSlider";
 import { crafts, products, artisans } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { Heading } from "@/components/Heading";
@@ -30,19 +30,7 @@ function Index() {
   ];
   return (
     <>
-      <section className="relative isolate min-h-[80vh] overflow-hidden">
-        <img src={hero} alt="Konark Sun Temple wheel" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/75 to-transparent" />
-        <div className="mx-auto flex min-h-[80vh] max-w-7xl flex-col justify-center px-4 py-20 text-ivory">
-          <p className="text-sm uppercase tracking-[0.3em] text-gold">{t("hero_kicker")}</p>
-          <h1 className="mt-4 max-w-2xl font-display text-5xl leading-tight md:text-7xl">{t("hero_title")}</h1>
-          <p className="mt-6 max-w-xl text-lg text-ivory/85">{t("hero_sub")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/shop" className="rounded-md bg-gold px-6 py-3 font-bold text-ink hover:bg-gold/90">{t("hero_cta")}</Link>
-            <Link to="/sell" className="rounded-md border-2 border-ivory px-6 py-3 font-bold hover:bg-ivory hover:text-ink">{t("hero_cta2")}</Link>
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       <section className="bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 text-center md:grid-cols-4">
