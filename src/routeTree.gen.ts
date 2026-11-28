@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArtisansRouteImport } from './routes/artisans'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as SellRouteImport } from './routes/sell'
@@ -19,6 +20,11 @@ import { Route as ProductIdRouteImport } from './routes/product.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArtisansRoute = ArtisansRouteImport.update({
@@ -49,6 +55,7 @@ const ProductIdRoute = ProductIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/artisans': typeof ArtisansRoute
   '/cart': typeof CartRoute
   '/sell': typeof SellRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/artisans': typeof ArtisansRoute
   '/cart': typeof CartRoute
   '/sell': typeof SellRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/artisans': typeof ArtisansRoute
   '/cart': typeof CartRoute
   '/sell': typeof SellRoute
@@ -74,12 +83,15 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/artisans' | '/cart' | '/sell' | '/shop' | '/product/$id'
+  fullPaths:
+    '/' | '/about' | '/artisans' | '/cart' | '/sell' | '/shop' | '/product/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/artisans' | '/cart' | '/sell' | '/shop' | '/product/$id'
+  to:
+    '/' | '/about' | '/artisans' | '/cart' | '/sell' | '/shop' | '/product/$id'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/artisans'
     | '/cart'
     | '/sell'
@@ -89,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ArtisansRoute: typeof ArtisansRoute
   CartRoute: typeof CartRoute
   SellRoute: typeof SellRoute
@@ -103,6 +116,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/artisans': {
@@ -145,6 +165,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ArtisansRoute: ArtisansRoute,
   CartRoute: CartRoute,
   SellRoute: SellRoute,

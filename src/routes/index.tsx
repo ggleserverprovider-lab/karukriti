@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Store, BookOpen, Languages, IndianRupee } from "lucide-react";
 import { HeroSlider } from "@/components/HeroSlider";
-import { crafts, products, artisans } from "@/lib/data";
+import { crafts, products } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { Heading } from "@/components/Heading";
 import { ProductCard } from "@/components/ProductCard";
+import { ArtisanCarousel } from "@/components/ArtisanCarousel";
+import { AboutUs } from "@/components/AboutUs";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -84,16 +86,10 @@ function Index() {
 
       <section className="mx-auto max-w-7xl px-4 py-20">
         <Heading title={t("artisans_title")} sub={t("artisans_sub")} />
-        <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
-          {artisans.map((a) => (
-            <Link key={a.id} to="/artisans" className="text-center">
-              <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border-4 border-gold bg-primary font-display text-3xl text-gold">{a.name[lang].charAt(0)}</div>
-              <p className="mt-3 font-bold">{a.name[lang]}</p>
-              <p className="text-sm text-muted-foreground">{a.village[lang]}</p>
-            </Link>
-          ))}
-        </div>
+        <ArtisanCarousel />
       </section>
+
+      <AboutUs />
     </>
   );
 }

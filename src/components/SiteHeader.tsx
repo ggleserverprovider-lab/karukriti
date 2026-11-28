@@ -12,6 +12,7 @@ export function SiteHeader() {
     { to: "/", label: t("nav_home") },
     { to: "/shop", label: t("nav_shop") },
     { to: "/artisans", label: t("nav_artisans") },
+    { to: "/about", label: t("nav_about") },
     { to: "/sell", label: t("nav_sell") },
   ] as const;
   return (
@@ -21,7 +22,7 @@ export function SiteHeader() {
           <img src="/favicon.svg" alt="" className="h-9 w-9 shrink-0" />
           <span className="truncate font-display text-2xl text-gold">{BRAND[lang]}</span>
         </Link>
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <Link key={l.to} to={l.to} className="text-sm hover:text-gold" activeProps={{ className: "text-gold" }} activeOptions={{ exact: true }}>
               {l.label}
@@ -38,11 +39,11 @@ export function SiteHeader() {
             <ShoppingBag className="h-5 w-5" />
             {count > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-gold text-xs font-bold text-ink">{count}</span>}
           </Link>
-          <button className="p-2 md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+          <button className="p-2 lg:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       {open && (
-        <nav className="flex flex-col gap-3 px-4 pb-4 md:hidden">
+        <nav className="flex flex-col gap-3 px-4 pb-4 lg:hidden">
           {links.map((l) => <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>{l.label}</Link>)}
         </nav>
       )}
@@ -64,6 +65,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 text-sm">
           <Link to="/shop" className="hover:text-gold">{t("nav_shop")}</Link>
           <Link to="/artisans" className="hover:text-gold">{t("nav_artisans")}</Link>
+          <Link to="/about" className="hover:text-gold">{t("nav_about")}</Link>
           <Link to="/sell" className="hover:text-gold">{t("nav_sell")}</Link>
         </div>
         <p className="font-display text-lg italic text-ivory/80">{t("quote")}</p>
