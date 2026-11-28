@@ -1,13 +1,15 @@
 import { HeartHandshake, Landmark } from "lucide-react";
 import leaderPortrait1 from "@/assets/leader-portrait-1.jpeg.asset.json";
 import leaderPortrait2 from "@/assets/leader-portrait-2.png.asset.json";
+import leaderSwayum from "@/assets/leader-swayum.png.asset.json";
+import leaderSubhankar from "@/assets/leader-subhankar.png.asset.json";
 import { useI18n, type TKey } from "@/lib/i18n";
 
 const leaders: { name: TKey; role: TKey; image?: string }[] = [
   { name: "leader_bishnu", role: "role_chairman", image: leaderPortrait1.url },
-  { name: "leader_swayum", role: "role_ceo" },
+  { name: "leader_swayum", role: "role_ceo", image: leaderSwayum.url },
   { name: "leader_kavita", role: "role_cfo", image: leaderPortrait2.url },
-  { name: "leader_subhankar", role: "role_coo" },
+  { name: "leader_subhankar", role: "role_coo", image: leaderSubhankar.url },
 ];
 
 export function AboutUs({ page = false }: { page?: boolean }) {
