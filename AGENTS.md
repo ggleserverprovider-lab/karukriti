@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Translations live in src/lib/i18n.tsx (en/or/hi dictionaries + context); every visible string uses t() so all three languages stay complete.
+- Catalog data is static in src/lib/data.ts with per-language name/story fields; cart state is client-side in src/lib/cart.tsx (demo scope, no backend yet).
+- Odisha heritage design tokens (temple red, turmeric, ivory, ink) and the `patta-border` utility live in src/styles.css.
